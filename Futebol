@@ -1,0 +1,91 @@
+// Arquivo: src/App.jsx
+import React, { useState, useEffect } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { SoccerBall, Goal, ArrowUpRight, ArrowDownRight } from "lucide-react";
+
+export default function App() {
+  const [games, setGames] = useState([]);
+
+  useEffect(() => {
+    // 🔹 Simulação de dados (em um projeto real, puxaria da API Football-Data.org, por exemplo)
+    const fakeData = [
+      {
+        id: 1,
+        league: "Premier League",
+        home: "Manchester City",
+        away: "Arsenal",
+        goalsHome: 2,
+        goalsAway: 1,
+        corners: 8,
+        shotsOnTarget: 10,
+        scorer: "Haaland (2x)",
+        probGoal: 73,
+        avgGoals: 2.6,
+      },
+      {
+        id: 2,
+        league: "La Liga",
+        home: "Barcelona",
+        away: "Real Madrid",
+        goalsHome: 3,
+        goalsAway: 3,
+        corners: 11,
+        shotsOnTarget: 14,
+        scorer: "Vini Jr (2x), Lewandowski (2x)",
+        probGoal: 85,
+        avgGoals: 3.4,
+      },
+    ];
+    setGames(fakeData);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#0D1117] text-white p-6">
+      <header className="flex justify-between items-center mb-8">
+        <h1 className="text-3xl font-bold text-green-400">⚽ EuroStats Pro</h1>
+        <Button className="bg-green-500 hover:bg-green-600 text-black">Atualizar Dados</Button>
+      </header>
+
+      <div className="grid md:grid-cols-2 gap-6">
+        {games.map((game) => (
+          <Card key={game.id} className="bg-[#161B22] border border-gray-800 rounded-2xl shadow-lg">
+            <CardContent className="p-5">
+              <h2 className="text-lg font-semibold mb-1 text-green-400">{game.league}</h2>
+              <p className="text-xl mb-3">
+                {game.home} <span className="text-green-500 font-bold">{game.goalsHome}</span> x{" "}
+                <span className="text-green-500 font-bold">{game.goalsAway}</span> {game.away}
+              </p>
+
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <div>⚽ Marcadores: <span className="text-gray-300">{game.scorer}</span></div>
+                <div>📊 Probabilidade de Gol: <span className="text-green-400">{game.probGoal}%</span></div>
+                <div>🥅 Chutes no Gol: <span className="text-gray-300">{game.shotsOnTarget}</span></div>
+                <div>🚩 Escanteios: <span className="text-gray-300">{game.corners}</span></div>
+                <div>📈 Média de Gols: <span className="text-gray-300">{game.avgGoals}</span></div>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* 📊 Gráfico de médias de gols */}
+      <section className="mt-10">
+        <h2 className="text-xl font-bold mb-4">Médias de Gols por Jogo</h2>
+        <ResponsiveContainer width="100%" height={250}>
+          <BarChart data={games}>
+            <XAxis dataKey="league" stroke="#888" />
+            <YAxis stroke="#888" />
+            <Tooltip />
+            <Bar dataKey="avgGoals" fill="#16FF00" radius={[10, 10, 0, 0]} />
+          </BarChart>
+        </ResponsiveContainer>
+      </section>
+
+      <footer className="mt-10 text-center text-gray-400 text-sm">
+        © 2025 EuroStats Pro — Estatísticas dos jogos europeus
+      </footer>
+    </div>
+  );
+}
